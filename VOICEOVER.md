@@ -43,3 +43,15 @@ python3 scripts/generate_sfx.py
 
 Penempatan tiap efek (frame @30fps) ada di `src/ArcaGenk/cinematic/Sfx.tsx`.
 Volume keseluruhan diatur lewat prop `sfxVolume` (0 = mati).
+
+## Musik latar
+
+Musik orisinal (lo-fi jazz elegan, 96 BPM, 8 birama = 20 detik) di `public/audio/music.wav`,
+dibuat ulang dengan:
+
+```bash
+python3 scripts/generate_music.py
+```
+
+Prop terkait: `musicVolume` (default 0.4) dan `duckLevel` (default 0.4 — volume relatif musik
+saat voice over bicara; turun/naik halus). Kosongkan `music` untuk mematikan musik.

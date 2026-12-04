@@ -38,6 +38,8 @@ export const arcaGenkCinematicSchema = arcaGenkSchema.extend({
   /** Musik latar opsional di public/, mis. "audio/music.mp3". */
   music: z.string(),
   musicVolume: z.number().min(0).max(1),
+  /** Volume relatif musik saat voice over bicara (0..1). */
+  duckLevel: z.number().min(0).max(1),
   /** Volume sound effect (0 = mati). */
   sfxVolume: z.number().min(0).max(2),
   showCaptions: z.boolean(),
@@ -232,6 +234,7 @@ export const ArcaGenkCinematic: React.FC<ArcaGenkCinematicProps> = (props) => {
         voiceoverVolume={props.voiceoverVolume}
         music={props.music}
         musicVolume={props.musicVolume}
+        duckLevel={props.duckLevel}
         showCaptions={props.showCaptions}
         captions={props.captions}
       />
@@ -263,8 +266,9 @@ export const arcaGenkCinematicDefaults: ArcaGenkCinematicProps = {
   servicesHighlight: "websitemu!",
   voiceover: "audio/voiceover.mp3",
   voiceoverVolume: 1,
-  music: "",
-  musicVolume: 0.25,
+  music: "audio/music.wav",
+  musicVolume: 0.4,
+  duckLevel: 0.4,
   sfxVolume: 1,
   showCaptions: true,
   captions: DEFAULT_SCRIPT,

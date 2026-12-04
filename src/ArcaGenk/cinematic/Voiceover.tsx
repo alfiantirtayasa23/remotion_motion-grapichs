@@ -91,9 +91,11 @@ export const Voiceover: React.FC<{
   voiceoverVolume: number;
   music: string;
   musicVolume: number;
+  /** Volume relatif musik saat ada suara (0..1). */
+  duckLevel: number;
   showCaptions: boolean;
   captions: Caption[];
-}> = ({ voiceover, voiceoverVolume, music, musicVolume, showCaptions, captions }) => {
+}> = ({ voiceover, voiceoverVolume, music, musicVolume, duckLevel, showCaptions, captions }) => {
   const { fps, durationInFrames } = useVideoConfig();
   return (
     <>
@@ -101,15 +103,25 @@ export const Voiceover: React.FC<{
       {music ? (
         <Audio
           src={staticFile(music)}
-          // Musik mengecil saat ada suara (ducking) dan fade out di akhir
+          // Musik mengecil halus saat ada suara (ducking) dan fade out di akhir
           volume={(f) => {
             const t = f / fps;
-            const speaking = voiceover && captions.some((c) => t >= c.from - 0.2 && t <= c.to + 0.2);
+            let duck = 1;
+            if (voiceover) {
+              // jarak (detik) ke kalimat terdekat -> transisi halus 0,35 s
+              const dist = Math.min(
+                ...captions.map((c) => (t < c.from ? c.from - t : t > c.to ? t - c.to : 0)),
+              );
+              duck = interpolate(dist, [0, 0.35], [duckLevel, 1], {
+                extrapolateLeft: "clamp",
+                extrapolateRight: "clamp",
+              });
+            }
             const fadeOut = interpolate(f, [durationInFrames - 30, durationInFrames], [1, 0], {
               extrapolateLeft: "clamp",
               extrapolateRight: "clamp",
             });
-            return musicVolume * (speaking ? 0.35 : 1) * fadeOut;
+            return musicVolume * duck * fadeOut;
           }}
         />
       ) : null}

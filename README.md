@@ -78,3 +78,18 @@ Lower third transparan (untuk ditumpuk di editor video):
 ```bash
 npx remotion render LowerThird out/lower-third.mov --codec=prores --prores-profile=4444 --image-format=png --pixel-format=yuva444p10le --props='{"name":"Nama Kamu","role":"Motion Designer","accentColor":"#ffd166","panelColor":"#111827","textColor":"#ffffff","showPreviewBackground":false}'
 ```
+
+## Promo Arca Genk Website
+
+Animasi dari poster "Arca Genk Website" (`src/ArcaGenk/`), 15 detik @30fps:
+
+- `ArcaGenkPromo` — 1080×1350 (feed Instagram 4:5)
+- `ArcaGenkPromoStory` — 1080×1920 (Story / Reels 9:16)
+
+Semua teks (brand, headline, 4 layanan, CTA, nomor WA) bisa diubah dari panel props di Studio.
+Font Fredoka & Nunito disimpan lokal di `public/fonts/` (lisensi OFL).
+
+```bash
+npx remotion render ArcaGenkPromo out/arcagenk-promo-4x5.mp4
+npx remotion render ArcaGenkPromoStory out/arcagenk-promo-9x16.mp4
+```

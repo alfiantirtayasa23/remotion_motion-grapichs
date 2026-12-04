@@ -11,6 +11,11 @@ import {
 } from "./MotionGraphics/KineticText";
 import { Showreel } from "./MotionGraphics/Showreel";
 import {
+  ArcaGenkPromo,
+  arcaGenkDefaults,
+  arcaGenkSchema,
+} from "./ArcaGenk/ArcaGenkPromo";
+import {
   defaultKineticText,
   defaultLowerThird,
   defaultTitleCard,
@@ -25,6 +30,30 @@ import {
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Folder name="ArcaGenk">
+        {/* Feed Instagram 4:5 */}
+        <Composition
+          id="ArcaGenkPromo"
+          component={ArcaGenkPromo}
+          schema={arcaGenkSchema}
+          durationInFrames={450}
+          fps={30}
+          width={1080}
+          height={1350}
+          defaultProps={arcaGenkDefaults}
+        />
+        {/* Story / Reels 9:16 */}
+        <Composition
+          id="ArcaGenkPromoStory"
+          component={ArcaGenkPromo}
+          schema={arcaGenkSchema}
+          durationInFrames={450}
+          fps={30}
+          width={1080}
+          height={1920}
+          defaultProps={arcaGenkDefaults}
+        />
+      </Folder>
       <Folder name="MotionGraphics">
         <Composition
           id="TitleCard"

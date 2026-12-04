@@ -3,7 +3,8 @@ import { AbsoluteFill, Easing, Sequence, useCurrentFrame, useVideoConfig } from 
 import { z } from "zod";
 import { ArcaGenkPromo, arcaGenkDefaults, arcaGenkSchema } from "../ArcaGenkPromo";
 import { C } from "../theme";
-import { BlurLayer, prog } from "./helpers";
+import { POS, type FinaleTiming } from "../Finale";
+import { BlurLayer, lerp, prog } from "./helpers";
 import { SceneHook } from "./SceneHook";
 import { SceneOrders } from "./SceneOrders";
 import { SceneSentenceCard } from "./SceneSentenceCard";
@@ -60,6 +61,40 @@ const T = {
 
 export const CINEMATIC_DURATION = 600;
 
+// Frame poster = frame global - (T.poster[0] - POSTER_OFFSET)
+const POSTER_OFFSET = 360;
+const toPoster = (globalFrame: number) => globalFrame - (T.poster[0] - POSTER_OFFSET);
+// Disinkronkan dengan voice over: "Gratis konsultasi!" 15,6 dtk, "Pesan sekarang" 17 dtk
+const FINALE: FinaleTiming = {
+  land: toPoster(T.crane[1]),
+  gratis: toPoster(467),
+  cta: toPoster(509),
+};
+
+/** Kamera finale dalam koordinat layar. */
+const finaleCamera = (f: number, W: number, H: number) => {
+  const sc = Math.min(W / 1280, H / 1600);
+  const ox = (W - 1280 * sc) / 2;
+  const oy = (H - 1600 * sc) / 2;
+  const toScreen = (p: { x: number; y: number }) => ({ x: ox + p.x * sc, y: oy + p.y * sc });
+  const base = { x: W / 2, y: H / 2, z: 1 };
+  const badge = { ...toScreen(POS.badge), z: 1.45 };
+  const ctaFocus = { ...toScreen({ x: 640, y: 1330 }), z: 1.1 };
+
+  const a = prog(f, 458, 476);
+  const b = prog(f, 498, 514);
+  const c = prog(f, 556, 580);
+  const mix = (k: "x" | "y" | "z") =>
+    lerp(lerp(lerp(base[k], badge[k], a), ctaFocus[k], b), base[k], c);
+  const z = mix("z");
+  // Jaga agar tepi poster tidak kosong saat zoom
+  const x = Math.min(Math.max(mix("x"), W / (2 * z)), W - W / (2 * z));
+  const y = Math.min(Math.max(mix("y"), H / (2 * z)), H - H / (2 * z));
+  // Sedikit "napas" kamera
+  const drift = f > T.crane[1] ? Math.sin((f - T.crane[1]) / 40) * 0.008 : 0;
+  return { x, y, z: z + drift };
+};
+
 /** Kurva blur: puncak di tengah transisi. */
 const bell = (p: number) => Math.sin(Math.PI * p);
 
@@ -74,6 +109,7 @@ export const ArcaGenkCinematic: React.FC<ArcaGenkCinematicProps> = (props) => {
   const crane = prog(f, T.crane[0], T.crane[1]);
 
   const pillY = H * 0.84;
+  const cam = finaleCamera(f, W, H);
   const portalR = portal * Math.hypot(W, H) * 1.05;
 
   const seq = (k: keyof typeof T) => ({
@@ -96,10 +132,18 @@ export const ArcaGenkCinematic: React.FC<ArcaGenkCinematicProps> = (props) => {
               transform: `translateY(${-(1 - crane) * H * 0.3}px) rotateX(${-(1 - crane) * 22}deg) scale(${1.15 - 0.15 * crane})`,
             }}
           >
-            {/* Mulai dari frame ke-360 poster agar sudah tersusun lengkap */}
-            <Sequence from={-360}>
-              <ArcaGenkPromo {...props} fadeOut={false} />
-            </Sequence>
+            {/* Kamera finale: zoom ke badge GRATIS -> CTA -> mundur */}
+            <AbsoluteFill
+              style={{
+                transformOrigin: "0 0",
+                transform: `translate(${W / 2}px, ${H / 2}px) scale(${cam.z}) translate(${-cam.x}px, ${-cam.y}px)`,
+              }}
+            >
+              {/* Mulai dari frame ke-360 poster agar sudah tersusun lengkap */}
+              <Sequence from={-POSTER_OFFSET}>
+                <ArcaGenkPromo {...props} fadeOut={false} finale={FINALE} />
+              </Sequence>
+            </AbsoluteFill>
           </AbsoluteFill>
         </AbsoluteFill>
       </Sequence>

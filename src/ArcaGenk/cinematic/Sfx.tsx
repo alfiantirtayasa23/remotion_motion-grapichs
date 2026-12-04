@@ -41,6 +41,20 @@ const buildCues = (counterTo: number): Cue[] => {
     { at: 410, src: "riser", volume: 0.45 },
     { at: 434, src: "impact", volume: 0.55 },
     { at: 437, src: "sparkle", volume: 0.3 },
+    { at: 438, src: "pop-high", volume: 0.3 },
+    // Finale: zoom ke GRATIS
+    { at: 457, src: "whoosh-soft", volume: 0.4 },
+    { at: 467, src: "pop", volume: 0.6 },
+    { at: 469, src: "sparkle", volume: 0.4 },
+    // Finale: pindah ke CTA, tangan mengetuk, chat masuk
+    { at: 497, src: "whoosh-soft", volume: 0.4 },
+    { at: 507, src: "click", volume: 0.7 },
+    { at: 511, src: "pop-high", volume: 0.35 },
+    { at: 517, src: "notify", volume: 0.45 },
+    { at: 529, src: "click", volume: 0.5 },
+    // Kamera mundur + kilau penutup
+    { at: 554, src: "whoosh-soft", volume: 0.35 },
+    { at: 554, src: "sparkle", volume: 0.3 },
   ];
 
   // Tick setiap angka penghitung 00 -> 24 berubah (rumus sama dengan SceneHook)

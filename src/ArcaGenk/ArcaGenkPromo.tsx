@@ -9,6 +9,7 @@ import {
   useVideoConfig,
 } from "remotion";
 import { z } from "zod";
+import { FinaleBackdrop, FinaleOverlay, type FinaleTiming } from "./Finale";
 import { Illustration } from "./Illustration";
 import { BODY, C, DISPLAY, sticker } from "./theme";
 
@@ -169,9 +170,14 @@ const CtaBar: React.FC<{
   waLabel: string;
   waNumber: string;
   delay: number;
-}> = ({ cta, waLabel, waNumber, delay }) => {
+  boostAt?: number;
+}> = ({ cta, waLabel, waNumber, delay, boostAt }) => {
   const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
   const s = useSpring(delay, 13, 130);
+  const k1 = boostAt === undefined ? 0 : spring({ frame: frame - boostAt, fps, config: { damping: 8, stiffness: 170 } });
+  const k2 = boostAt === undefined ? 0 : spring({ frame: frame - boostAt - 28, fps, config: { damping: 14 } });
+  const boost = 1 + 0.07 * k1 - 0.05 * k2;
   const ctaPop = useSpring(delay + 10, 8, 200);
   const pulse =
     frame > delay + 40 ? 1 + Math.max(0, Math.sin((frame - delay) / 7)) * 0.06 : 1;
@@ -197,7 +203,7 @@ const CtaBar: React.FC<{
         background: C.navy,
         borderRadius: 32,
         overflow: "hidden",
-        transform: `translateY(${(1 - s) * 260}px)`,
+        transform: `translateY(${(1 - s) * 260}px) scale(${boost})`,
       }}
     >
       <div
@@ -222,7 +228,7 @@ const CtaBar: React.FC<{
           fontWeight: 700,
           fontSize: 48,
           color: C.yellow,
-          transform: `scale(${ctaPop * pulse})`,
+          transform: `scale(${ctaPop * pulse * (1 + 0.12 * k1 - 0.1 * k2)})`,
           transformOrigin: "left center",
         }}
       >
@@ -248,8 +254,12 @@ const CtaBar: React.FC<{
 };
 
 export const ArcaGenkPromo: React.FC<
-  ArcaGenkProps & { readonly fadeOut?: boolean }
-> = ({ fadeOut = true, ...props }) => {
+  ArcaGenkProps & {
+    readonly fadeOut?: boolean;
+    /** Frame poster untuk animasi finale (dipakai versi sinematik). */
+    readonly finale?: FinaleTiming;
+  }
+> = ({ fadeOut = true, finale, ...props }) => {
   const frame = useCurrentFrame();
   const { width, height, durationInFrames } = useVideoConfig();
   const scale = Math.min(width / DESIGN_W, height / DESIGN_H);
@@ -346,8 +356,13 @@ export const ArcaGenkPromo: React.FC<
           {props.highlight}
         </div>
 
+        {finale ? <FinaleBackdrop timing={finale} /> : null}
         <Sequence from={95} layout="none">
-          <Illustration badgeTop={props.badgeTop} badgeBottom={props.badgeBottom} />
+          <Illustration
+            badgeTop={props.badgeTop}
+            badgeBottom={props.badgeBottom}
+            badgeBoostAt={finale ? finale.gratis - 95 : undefined}
+          />
         </Sequence>
 
         {props.services.map((sv, i) => (
@@ -364,7 +379,14 @@ export const ArcaGenkPromo: React.FC<
           />
         ))}
 
-        <CtaBar cta={props.cta} waLabel={props.waLabel} waNumber={props.waNumber} delay={285} />
+        <CtaBar
+          cta={props.cta}
+          waLabel={props.waLabel}
+          waNumber={props.waNumber}
+          delay={285}
+          boostAt={finale?.cta}
+        />
+        {finale ? <FinaleOverlay timing={finale} /> : null}
       </div>
     </AbsoluteFill>
   );

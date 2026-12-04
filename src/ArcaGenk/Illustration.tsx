@@ -155,12 +155,20 @@ const Cursor: React.FC = () => (
 );
 
 /** Ilustrasi laptop + dekorasi. Waktu relatif terhadap awal Sequence. */
-export const Illustration: React.FC<{ badgeTop: string; badgeBottom: string }> = ({
-  badgeTop,
-  badgeBottom,
-}) => {
+export const Illustration: React.FC<{
+  badgeTop: string;
+  badgeBottom: string;
+  /** Frame (lokal) saat badge GRATIS disorot di finale. */
+  badgeBoostAt?: number;
+}> = ({ badgeTop, badgeBottom, badgeBoostAt }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+
+  // Sorotan badge: membesar memantul lalu turun sedikit
+  const b1 = badgeBoostAt === undefined ? 0 : spring({ frame: frame - badgeBoostAt, fps, config: { damping: 7, stiffness: 160 } });
+  const b2 = badgeBoostAt === undefined ? 0 : spring({ frame: frame - badgeBoostAt - 30, fps, config: { damping: 14 } });
+  const badgeBoost = 1 + 0.38 * b1 - 0.3 * b2;
+  const badgeWiggle = b1 > 0.01 && b2 < 0.99 ? Math.sin((frame - (badgeBoostAt ?? 0)) / 2.2) * 6 * (1 - b2) : 0;
 
   const blob = spring({ frame, fps, config: { damping: 14 } });
   const laptop = spring({ frame: frame - 8, fps, config: { damping: 13 } });
@@ -534,7 +542,7 @@ export const Illustration: React.FC<{ badgeTop: string; badgeBottom: string }> =
       <Pop x={1098} y={612} delay={100} rotate={10} seed={16} float={6}>
         <div
           style={{
-            transform: `scale(${1 + Math.max(0, Math.sin((frame - 100) / 8)) * 0.05})`,
+            transform: `scale(${(1 + Math.max(0, Math.sin((frame - 100) / 8)) * 0.05) * badgeBoost}) rotate(${badgeWiggle}deg)`,
           }}
         >
           <Circle r={105} color={C.pink}>

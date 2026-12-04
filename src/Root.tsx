@@ -16,6 +16,12 @@ import {
   arcaGenkSchema,
 } from "./ArcaGenk/ArcaGenkPromo";
 import {
+  ArcaGenkCinematic,
+  arcaGenkCinematicDefaults,
+  arcaGenkCinematicSchema,
+  CINEMATIC_DURATION,
+} from "./ArcaGenk/cinematic/ArcaGenkCinematic";
+import {
   defaultKineticText,
   defaultLowerThird,
   defaultTitleCard,
@@ -31,6 +37,27 @@ export const RemotionRoot: React.FC = () => {
   return (
     <>
       <Folder name="ArcaGenk">
+        {/* Versi sinematik (gaya referensi) — feed 4:5 */}
+        <Composition
+          id="ArcaGenkCinematic"
+          component={ArcaGenkCinematic}
+          schema={arcaGenkCinematicSchema}
+          durationInFrames={CINEMATIC_DURATION}
+          fps={30}
+          width={1080}
+          height={1350}
+          defaultProps={arcaGenkCinematicDefaults}
+        />
+        <Composition
+          id="ArcaGenkCinematicStory"
+          component={ArcaGenkCinematic}
+          schema={arcaGenkCinematicSchema}
+          durationInFrames={CINEMATIC_DURATION}
+          fps={30}
+          width={1080}
+          height={1920}
+          defaultProps={arcaGenkCinematicDefaults}
+        />
         {/* Feed Instagram 4:5 */}
         <Composition
           id="ArcaGenkPromo"

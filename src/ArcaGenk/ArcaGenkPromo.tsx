@@ -247,7 +247,9 @@ const CtaBar: React.FC<{
   );
 };
 
-export const ArcaGenkPromo: React.FC<ArcaGenkProps> = (props) => {
+export const ArcaGenkPromo: React.FC<
+  ArcaGenkProps & { readonly fadeOut?: boolean }
+> = ({ fadeOut = true, ...props }) => {
   const frame = useCurrentFrame();
   const { width, height, durationInFrames } = useVideoConfig();
   const scale = Math.min(width / DESIGN_W, height / DESIGN_H);
@@ -256,7 +258,7 @@ export const ArcaGenkPromo: React.FC<ArcaGenkProps> = (props) => {
   const highlight = useSpring(82, 8, 200);
 
   // Fade out di akhir agar enak di-loop
-  const out = interpolate(
+  const out = !fadeOut ? 1 : interpolate(
     frame,
     [durationInFrames - 12, durationInFrames],
     [1, 0],

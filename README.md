@@ -93,3 +93,18 @@ Font Fredoka & Nunito disimpan lokal di `public/fonts/` (lisensi OFL).
 npx remotion render ArcaGenkPromo out/arcagenk-promo-4x5.mp4
 npx remotion render ArcaGenkPromoStory out/arcagenk-promo-9x16.mp4
 ```
+
+### Versi sinematik
+
+`ArcaGenkCinematic` (4:5) dan `ArcaGenkCinematicStory` (9:16), 18 detik, `src/ArcaGenk/cinematic/`:
+
+1. Hook "Punya Usaha?" → angka menghitung 00 → 24 JAM (kamera 3D)
+2. Whip-pan vertikal → dashboard pesanan bergulir dalam perspektif 3D
+3. Portal melingkar → kalimat dengan pill "di Google"
+4. Pill berubah jadi kartu website, angka menghitung, kursor klik "Publish" → kamera tilt 3D
+5. Whip-pan horizontal → rel kartu layanan → kamera mundur jadi grid 2x2
+6. Crane tilt-away → poster feed sebagai end card
+
+```bash
+npx remotion render ArcaGenkCinematic out/arcagenk-cinematic-4x5.mp4
+```

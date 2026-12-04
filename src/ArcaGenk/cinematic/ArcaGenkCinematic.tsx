@@ -8,6 +8,7 @@ import { SceneHook } from "./SceneHook";
 import { SceneOrders } from "./SceneOrders";
 import { SceneSentenceCard } from "./SceneSentenceCard";
 import { SceneServices } from "./SceneServices";
+import { captionSchema, DEFAULT_SCRIPT, Voiceover } from "./Voiceover";
 
 export const arcaGenkCinematicSchema = arcaGenkSchema.extend({
   hookKicker: z.string(),
@@ -29,6 +30,14 @@ export const arcaGenkCinematicSchema = arcaGenkSchema.extend({
   servicesKicker: z.string(),
   servicesHeading: z.string(),
   servicesHighlight: z.string(),
+  /** File di folder public/, mis. "audio/voiceover.mp3". Kosongkan jika belum ada. */
+  voiceover: z.string(),
+  voiceoverVolume: z.number().min(0).max(2),
+  /** Musik latar opsional di public/, mis. "audio/music.mp3". */
+  music: z.string(),
+  musicVolume: z.number().min(0).max(1),
+  showCaptions: z.boolean(),
+  captions: z.array(captionSchema),
 });
 
 export type ArcaGenkCinematicProps = z.infer<typeof arcaGenkCinematicSchema>;
@@ -169,6 +178,16 @@ export const ArcaGenkCinematic: React.FC<ArcaGenkCinematicProps> = (props) => {
           />
         </BlurLayer>
       </Sequence>
+
+      {/* Voice over, musik & caption (paling atas) */}
+      <Voiceover
+        voiceover={props.voiceover}
+        voiceoverVolume={props.voiceoverVolume}
+        music={props.music}
+        musicVolume={props.musicVolume}
+        showCaptions={props.showCaptions}
+        captions={props.captions}
+      />
     </AbsoluteFill>
   );
 };
@@ -194,4 +213,10 @@ export const arcaGenkCinematicDefaults: ArcaGenkCinematicProps = {
   servicesKicker: "LAYANAN KAMI",
   servicesHeading: "Pilih",
   servicesHighlight: "websitemu!",
+  voiceover: "",
+  voiceoverVolume: 1,
+  music: "",
+  musicVolume: 0.25,
+  showCaptions: true,
+  captions: DEFAULT_SCRIPT,
 };

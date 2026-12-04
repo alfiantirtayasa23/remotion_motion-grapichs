@@ -46,7 +46,7 @@ export const RemotionRoot: React.FC = () => {
           fps={30}
           width={1080}
           height={1350}
-          defaultProps={arcaGenkCinematicDefaults}
+          defaultProps={{ ...arcaGenkCinematicDefaults, showCaptions: false }}
         />
         <Composition
           id="ArcaGenkCinematicStory"

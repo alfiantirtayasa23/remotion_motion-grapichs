@@ -52,3 +52,29 @@ Found an issue with Remotion? [File an issue here](https://github.com/remotion-d
 ## License
 
 Note that for some entities a company license is needed. [Read the terms here](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md).
+
+## Template Motion Graphics
+
+Ada di `src/MotionGraphics/`, muncul di folder **MotionGraphics** pada sidebar Studio.
+Semua teks & warna bisa diedit langsung dari panel props di Studio (`npm run dev`).
+Nilai default ada di `src/MotionGraphics/defaults.ts`.
+
+| Komposisi     | Isi                                                                 |
+| ------------- | ------------------------------------------------------------------- |
+| `TitleCard`   | Judul huruf-per-huruf dengan spring, garis aksen, ring berputar      |
+| `LowerThird`  | Nama + jabatan ala broadcast, masuk & keluar otomatis               |
+| `KineticText` | Tipografi kinetik kata-per-kata; durasi menyesuaikan jumlah kata    |
+| `Showreel`    | Gabungan ketiganya dalam satu video                                 |
+
+Render:
+
+```bash
+npx remotion render Showreel out/showreel.mp4
+npx remotion render TitleCard out/title.mp4 --props='{"title":"HALO","subtitle":"Video pertamaku","accentColor":"#00f5d4","backgroundFrom":"#000","backgroundTo":"#222","textColor":"#fff"}'
+```
+
+Lower third transparan (untuk ditumpuk di editor video):
+
+```bash
+npx remotion render LowerThird out/lower-third.mov --codec=prores --prores-profile=4444 --image-format=png --pixel-format=yuva444p10le --props='{"name":"Nama Kamu","role":"Motion Designer","accentColor":"#ffd166","panelColor":"#111827","textColor":"#ffffff","showPreviewBackground":false}'
+```

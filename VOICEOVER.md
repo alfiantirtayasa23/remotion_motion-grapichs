@@ -27,3 +27,19 @@ npx remotion render ArcaGenkCinematicStory out/promo-vo.mp4 --props='{"voiceover
 4. Kalau timing bicaramu beda, ubah `from`/`to` (detik) di prop `captions` agar teks ikut pas.
 
 Caption menyala default di versi 9:16. Di versi 4:5 dimatikan karena menutupi nomor WA di poster.
+
+## Status
+
+Voice over ElevenLabs sudah terpasang di `public/audio/voiceover.mp3` (18,5 detik). Caption sudah
+disinkronkan dengan jeda bicara yang terdeteksi. Video diperpanjang jadi 20 detik.
+
+## Sound effect
+
+SFX sintetis (dibuat sendiri, bebas lisensi) ada di `public/sfx/`, dibuat ulang dengan:
+
+```bash
+python3 scripts/generate_sfx.py
+```
+
+Penempatan tiap efek (frame @30fps) ada di `src/ArcaGenk/cinematic/Sfx.tsx`.
+Volume keseluruhan diatur lewat prop `sfxVolume` (0 = mati).

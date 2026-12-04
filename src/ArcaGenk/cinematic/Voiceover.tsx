@@ -23,16 +23,16 @@ export type Caption = z.infer<typeof captionSchema>;
 
 /** Naskah voice over, disesuaikan dengan timing tiap scene. */
 export const DEFAULT_SCRIPT: Caption[] = [
-  { text: "Punya usaha? Tokomu bisa buka dua puluh empat jam.", from: 0.3, to: 3.4 },
-  { text: "Pesanan masuk, tanpa libur.", from: 3.6, to: 5.4 },
-  { text: "Pelanggan mencarimu di Google setiap hari.", from: 5.6, to: 8.0 },
-  { text: "Bersama Arca Genk, website kamu langsung siap online.", from: 8.2, to: 11.0 },
-  {
-    text: "Company profile, toko online, landing page, sampai website sekolah.",
-    from: 11.2,
-    to: 14.4,
-  },
-  { text: "Gratis konsultasi! Pesan sekarang lewat WhatsApp.", from: 14.6, to: 17.6 },
+  { text: "Punya usaha?", from: 0.06, to: 0.95 },
+  { text: "Tokomu bisa buka dua puluh empat jam.", from: 1.2, to: 3.3 },
+  { text: "Pesanan masuk, tanpa libur.", from: 3.48, to: 5.3 },
+  { text: "Pelanggan mencarimu di Google setiap hari.", from: 5.48, to: 7.75 },
+  { text: "Bersama Arca Genk,", from: 7.92, to: 9.0 },
+  { text: "website kamu langsung siap online.", from: 9.12, to: 11.05 },
+  { text: "Company profile, toko online,", from: 11.22, to: 13.2 },
+  { text: "landing page, sampai website sekolah.", from: 13.34, to: 15.45 },
+  { text: "Gratis konsultasi!", from: 15.58, to: 16.85 },
+  { text: "Pesan sekarang lewat WhatsApp.", from: 16.98, to: 18.55 },
 ];
 
 const CaptionLine: React.FC<{ text: string; dur: number }> = ({ text, dur }) => {

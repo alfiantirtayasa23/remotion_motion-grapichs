@@ -9,6 +9,7 @@ import { SceneOrders } from "./SceneOrders";
 import { SceneSentenceCard } from "./SceneSentenceCard";
 import { SceneServices } from "./SceneServices";
 import { captionSchema, DEFAULT_SCRIPT, Voiceover } from "./Voiceover";
+import { Sfx } from "./Sfx";
 
 export const arcaGenkCinematicSchema = arcaGenkSchema.extend({
   hookKicker: z.string(),
@@ -36,6 +37,8 @@ export const arcaGenkCinematicSchema = arcaGenkSchema.extend({
   /** Musik latar opsional di public/, mis. "audio/music.mp3". */
   music: z.string(),
   musicVolume: z.number().min(0).max(1),
+  /** Volume sound effect (0 = mati). */
+  sfxVolume: z.number().min(0).max(2),
   showCaptions: z.boolean(),
   captions: z.array(captionSchema),
 });
@@ -52,10 +55,10 @@ const T = {
   whipH: [318, 332],
   services: [318, 437],
   crane: [417, 437],
-  poster: [417, 540],
+  poster: [417, 600],
 } as const;
 
-export const CINEMATIC_DURATION = 540;
+export const CINEMATIC_DURATION = 600;
 
 /** Kurva blur: puncak di tengah transisi. */
 const bell = (p: number) => Math.sin(Math.PI * p);
@@ -188,6 +191,7 @@ export const ArcaGenkCinematic: React.FC<ArcaGenkCinematicProps> = (props) => {
         showCaptions={props.showCaptions}
         captions={props.captions}
       />
+      <Sfx volume={props.sfxVolume} counterTo={props.counterTo} />
     </AbsoluteFill>
   );
 };
@@ -213,10 +217,11 @@ export const arcaGenkCinematicDefaults: ArcaGenkCinematicProps = {
   servicesKicker: "LAYANAN KAMI",
   servicesHeading: "Pilih",
   servicesHighlight: "websitemu!",
-  voiceover: "",
+  voiceover: "audio/voiceover.mp3",
   voiceoverVolume: 1,
   music: "",
   musicVolume: 0.25,
+  sfxVolume: 1,
   showCaptions: true,
   captions: DEFAULT_SCRIPT,
 };
